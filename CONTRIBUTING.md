@@ -7,10 +7,10 @@
   reproducir un problema, describí el caso sin el dato.
 - Los archivos de sistema (`AGENTS.md`, `CONVENCION.md`) se editan en `.metmind/system/`.
 - Las skills se editan en `.metmind/skills/<nombre>/SKILL.md`.
-- Corré el escáner antes de abrir el PR:
+- Corré todos los controles antes de abrir el PR:
 
 ```bash
-./scripts/scan-sensitive.sh --all
+./scripts/check-all.sh
 ```
 
 - Si agregás una carpeta o una regla, actualizá `CONVENCION.md` y el README del área.
@@ -19,7 +19,7 @@
 ## Pull requests
 
 1. Describí qué regla o estructura cambia y por qué.
-2. Mostrá el resultado del escáner.
+2. Mostrá el resultado de `./scripts/check-all.sh`.
 3. Si el cambio toca el `.gitignore`, explicá qué dato nuevo queda cubierto.
 
 ## Licencia

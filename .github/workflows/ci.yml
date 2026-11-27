@@ -1,0 +1,153 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  sensitive:
+    name: Datos personales y secretos
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Escanear
+        run: ./scripts/scan-sensitive.sh --all
+
+  structure:
+    name: Estructura
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verificar estructura
+        run: python3 scripts/check-structure.py
+
+  config:
+    name: JSON y YAML
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Instalar PyYAML
+        run: |
+          python3 -m pip install --user --disable-pip-version-check \
+            PyYAML==6.0.2
+      - name: Validar configuración
+        run: python3 scripts/check-config.py
+
+  links:
+    name: Links internos
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verificar links
+        run: python3 scripts/check-links.py
+
+  markdown:
+    name: Markdown
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Instalar markdownlint-cli2
+        run: npm install --global markdownlint-cli2@0.24.2 --ignore-scripts
+      - name: Lint
+        run: markdownlint-cli2
+
+  shell:
+    name: Shell
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Versión de shellcheck
+        run: shellcheck --version
+      - name: Analizar scripts
+        run: shellcheck scripts/*.sh .githooks/pre-commit
+
+  package:
+    name: Paquete
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Empaquetar
+        run: |
+          mkdir -p dist
+          git archive --format=tar.gz --prefix=MetMind/ \
+            -o dist/MetMind-template.tar.gz HEAD
+          git archive --format=zip --prefix=MetMind/ \
+            -o dist/MetMind-template.zip HEAD
+      - name: Subir artefacto
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: metmind-template
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 7
+
+  required:
+    name: CI completa
+    if: always()
+    needs: [sensitive, structure, config, links, markdown, shell, package]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verificar resultados
+        env:
+          SENSITIVE: ${{ needs.sensitive.result }}
+          STRUCTURE: ${{ needs.structure.result }}
+          CONFIG: ${{ needs.config.result }}
+          LINKS: ${{ needs.links.result }}
+          MARKDOWN: ${{ needs.markdown.result }}
+          SHELL: ${{ needs.shell.result }}
+          PACKAGE: ${{ needs.package.result }}
+        run: |
+          set -eu
+          failed=0
+          for result in \
+            "$SENSITIVE" "$STRUCTURE" "$CONFIG" "$LINKS" \
+            "$MARKDOWN" "$SHELL" "$PACKAGE"; do
+            if [ "$result" != "success" ]; then
+              echo "job con resultado: $result"
+              failed=1
+            fi
+          done
+          if [ "$failed" -ne 0 ]; then
+            echo "La CI no está completa."
+            exit 1
+          fi
+          echo "Todos los jobs pasaron."

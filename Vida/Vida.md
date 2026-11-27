@@ -5,7 +5,7 @@ Puerta de entrada del árbol personal. **No se versiona**: `Vida/Diario/`, `Vida
 
 ## Estructura
 
-```
+```text
 Vida/
     Vida.md
     Diario/YYYY-MM-DD.md

@@ -7,7 +7,7 @@
 
 Cada área tiene una ficha y notas planas:
 
-```
+```text
 Trabajo/
     <Área>/
         <Área>.md

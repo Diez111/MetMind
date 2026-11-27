@@ -54,7 +54,10 @@ is_binary() {
   if command -v file >/dev/null 2>&1; then
     file --brief --mime "$1" 2>/dev/null | grep -q 'charset=binary'
   else
-    ! grep -Iq . "$1" 2>/dev/null
+    if grep -Iq . "$1" 2>/dev/null; then
+      return 1
+    fi
+    return 0
   fi
 }
 

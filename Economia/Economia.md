@@ -5,7 +5,7 @@ Puerta de entrada del árbol financiero. **No se versiona**: `Economia/` está b
 
 ## Estructura
 
-```
+```text
 Economia/
     Economia.md
     Patrimonio.md

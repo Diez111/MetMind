@@ -22,9 +22,11 @@ No contiene notas, credenciales, configuración de una máquina ni datos de terc
 1. **`.gitignore`** bloquea los árboles de datos y los archivos de estado.
 2. **`scripts/scan-sensitive.sh`** busca rutas, emails, documentos, teléfonos, claves y patrones de
    secretos. Se corre a mano, en el hook y en CI.
-3. **`.githooks/pre-commit`** frena el commit si el escáner encuentra algo.
-4. **CI** corre el escáner en cada push y pull request.
-5. **Revisión humana** antes de publicar: el escáner no entiende de contexto.
+3. **`scripts/check-all.sh`** corre el escáner, la estructura, JSON/YAML, los links, shellcheck y
+   markdownlint en un solo paso.
+4. **`.githooks/pre-commit`** frena el commit si el escáner encuentra algo.
+5. **CI** corre todos los controles en cada push y pull request.
+6. **Revisión humana** antes de publicar: el escáner no entiende de contexto.
 
 ## Si se filtró algo
 
