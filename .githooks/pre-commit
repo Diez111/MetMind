@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+# Hook de pre-commit: frena el commit si el escáner encuentra datos personales o secretos.
+# Activación: git config core.hooksPath .githooks
+set -eu
+
+ROOT="$(git rev-parse --show-toplevel)"
+exec "$ROOT/scripts/scan-sensitive.sh" --staged

@@ -1,0 +1,13 @@
+# Copiá este archivo a pii-denylist.local y poné tus patrones.
+# No se versiona: .gitignore lo bloquea.
+#
+# Una línea por patrón. Se interpreta como expresión regular (grep -E).
+# Ejemplos genéricos:
+#
+# mi-nombre
+# mi-apellido
+# mi-email
+# mi-usuario-de-sistema
+# mi-empresa
+#
+# Dejá este archivo sin datos reales.

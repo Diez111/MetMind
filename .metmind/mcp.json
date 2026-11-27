@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "grafito": {
+      "command": "grafito-mcp",
+      "description": "CAS y cálculo. Opcional: si no está instalado, borrá esta entrada."
+    },
+    "fetch": {
+      "enabled": true
+    },
+    "memory": {
+      "enabled": false
+    }
+  }
+}

@@ -1,0 +1,28 @@
+MetMind
+
+Este archivo junta los avisos de copyright y de licencia del proyecto.
+El texto legal se deja en ingles a proposito: es el idioma en el que se
+redactaron las licencias y no se traduce para no cambiar su alcance.
+Cuando hay conflicto entre esta nota y el texto de LICENSE, manda LICENSE.
+
+MetMind — Copyright (C) 2026 MetMind contributors.
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along with
+this program. If not, see <https://www.gnu.org/licenses/>.
+
+Alcance
+-------
+
+Esta plantilla contiene texto, estructura de carpetas, convenciones y skills.
+No incluye notas personales, credenciales, configuracion de una maquina ni
+material de terceros. Las marcas y los nombres de terceros pertenecen a sus
+duenos.

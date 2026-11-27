@@ -1,0 +1,87 @@
+# ---------------------------------------------------------------------------
+# Datos personales: nunca versionar.
+# El sistema se versiona; los datos viven fuera del repo.
+# ---------------------------------------------------------------------------
+Vida/Diario/*
+!Vida/Diario/.gitkeep
+Vida/Semanal/*
+!Vida/Semanal/.gitkeep
+Vida/Salud/*
+!Vida/Salud/.gitkeep
+Economia/*
+!Economia/README.md
+!Economia/Economia.md
+Facultad/Materias/*
+!Facultad/Materias/.gitkeep
+Trabajo/*
+!Trabajo/README.md
+!Trabajo/Trabajo.md
+
+# Material de estudio y trabajo que puede traer datos o binarios grandes
+**/Fuentes/*.pdf
+**/Fuentes/*.png
+**/Fuentes/*.jpg
+**/Fuentes/*.jpeg
+**/Fuentes/*.tex
+**/Fuentes/*.csv
+**/Videos/*.mp4
+**/Videos/*.webm
+**/Videos/*.mkv
+**/Videos/*.mp3
+**/Videos/*.wav
+**/anki.tsv
+
+# Estado de apps y plugins
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache/
+.obsidian/plugins/*/data.json
+.metamind/
+.metmind/cache/
+.metmind/recovery/
+.obsidian-mcp/
+.pi/tasks/
+.trash/
+.dsh_probe.tmp
+
+# Secretos y credenciales
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/
+credentials/
+*.secret
+.netrc
+.git-credentials
+.metmind/system/pii-denylist.local
+/AGENTS.md
+/CONVENCION.md
+
+# Sistema operativo y builds
+.DS_Store
+Thumbs.db
+desktop.ini
+target/
+node_modules/
+dist/
+build/
+*.log
+*.tmp
+__pycache__/
+.venv/
+venv/
+
+# Backups y archivos comprimidos
+*.bak
+*.bak-*
+*.orig
+*.rej
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.7z
+*.rar
